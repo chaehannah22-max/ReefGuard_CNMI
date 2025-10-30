@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReefGuard CNMI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet.js for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <!-- Intro Overlay -->
+    <div id="introOverlay">
+        <div id="introContent">
+            <h1>Welcome to ReefGuard CNMI</h1>
+            <p>Track Saipan's reef health, upload photos, earn badges, and take action!</p>
+            <button id="closeIntroBtn">Get Started</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>ReefGuard CNMI</h1>
+        <p>Protecting Saipan's coral reefs with community & AI!</p>
+    </header>
+
+    <main>
+
+<!-- Navigation Overlay -->
+<div id="navOverlay">
+    <div id="navContent">
+        <h2>How to Navigate ReefGuard CNMI</h2>
+        <ul>
+            <li>🌊 View ocean pH, salinity, and temperature in the Live Ocean Tracker.</li>
+            <li>📸 Upload reef photos and get AI classification results.</li>
+            <li>🗺️ See your submissions on the interactive reef map.</li>
+            <li>🏅 Earn badges for participating in monitoring and cleanup events.</li>
+            <li>🤖 Ask the AI chatbot questions about reef health.</li>
+            <li>✍️ Log volunteer or cleanup activities in the Volunteer Tracker.</li>
+        </ul>
+        <button id="closeNavBtn">Got it!</button>
+    </div>
+</div>
+
+
+        <!-- Ocean Tracker Section -->
+        <section id="ocean-tracker-section">
+            <h2>Live Ocean Tracker</h2>
+            <div id="kpi-section">
+                <div class="kpi-card">
+                    <h3>pH (Acidity)</h3>
+                    <p id="currentPH">--</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>Salinity (ppt)</h3>
+                    <p id="currentSalinity">--</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>Temperature (°C)</h3>
+                    <p id="currentTemp">--</p>
+                </div>
+            </div>
+            <canvas id="oceanChart"></canvas>
+            <button id="refreshDataBtn">Refresh Ocean Data</button>
+            <p id="dataStatus" style="text-align:center; font-style:italic; color:#00796b;">
+                Loading ocean data...
+            </p>
+            <p id="lastUpdated" style="text-align:center; font-style:italic; color:#00796b;"></p>
+        </section>
+
+        <!-- Photo Upload & AI Classification Section -->
+        <section id="photo-upload-section">
+            <h2>Upload a Reef Photo</h2>
+            <input type="file" id="reefPhoto" accept="image/*">
+            <button id="uploadBtn">Upload & Classify</button>
+            <p id="classificationResult">Classification will appear here.</p>
+            <textarea id="photoNotes" placeholder="Add notes about this photo (location, species, observations)"></textarea>
+            <button id="downloadPhotosBtn">Download Photo Submissions CSV</button>
+        </section>
+
+        <!-- Action Tips Section -->
+        <section id="action-tips-section">
+            <h2>Action Tips</h2>
+            <ul id="tipsList"></ul>
+        </section>
+
+        <!-- Interactive Reef Map Section -->
+        <section id="reef-map-section">
+            <h2>Interactive Reef Map</h2>
+            <div id="reefMap" style="height: 400px; width: 100%; border-radius:10px;"></div>
+        </section>
+
+        <!-- Citizen Scientist / Badge Section -->
+        <section id="badges-section">
+            <h2>Citizen Scientist Badges</h2>
+            <ul id="badgeList">
+                <li>Upload 1 photo: Novice Diver 🐠</li>
+                <li>Upload 5 photos: Reef Guardian 🏅</li>
+                <li>Participate in cleanup: Coral Hero 🌊</li>
+            </ul>
+        </section>
+
+        <!-- Volunteer / Cleanup Tracker -->
+        <section id="cleanup-section">
+            <h2>Cleanup & Volunteer Tracker</h2>
+            <input type="text" id="volunteerName" placeholder="Your Name">
+            <input type="text" id="volunteerActivity" placeholder="Activity (e.g., Beach Cleanup)">
+            <button id="logVolunteerBtn">Log Activity</button>
+            <ul id="volunteerList"></ul>
+        </section>
+
+        <!-- AI Chatbot / Education Assistant -->
+        <section id="ai-chatbot-section">
+            <h2>AI Education Assistant</h2>
+            <input type="text" id="chatInput" placeholder="Ask about reef health or ocean data">
+            <button id="chatBtn">Ask</button>
+            <div id="chatResponse" style="margin-top:10px; font-style:italic;"></div>
+        </section>
+
+        <!-- Schools/Clubs Participation (Static Info) -->
+        <section id="schools-section">
+            <h2>Schools & Clubs Participation</h2>
+            <p>Students from Saipan Elementary, Kagman High, and local Interact Clubs are participating in reef monitoring and cleanup events. Upload photos, log volunteer activities, and earn badges to contribute!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>ReefGuard CNMI - Community Powered Reef Conservation</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
